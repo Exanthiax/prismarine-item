@@ -18,6 +18,13 @@ function loader (registryOrVersion) {
   const registry = typeof registryOrVersion === 'string' ? require('prismarine-registry')(registryOrVersion) : registryOrVersion
   const hashedSlot = registry.type === 'pc' && registry.protocol?.types?.HashedSlot ? hashedSlotLoader(registry) : null
   const compareComponents = registry.type === 'pc' && registry.version.version >= 778
+  function componentHash ({ type, data }) {
+    try {
+      return hashedSlot.hashComponent(type, data) ?? 0
+    } catch {
+      return 0
+    }
+  }
   class Item {
     constructor (type, count, metadata, nbt, stackId, sentByServer) {
       if (type == null) return
@@ -110,7 +117,7 @@ function loader (registryOrVersion) {
         itemCount: item.count,
         components: item.components
           .filter(component => !hashedSlot.NOT_HASHED.has(component.type))
-          .map(component => ({ type: component.type, hash: hashedSlot.hashComponent(component.type, component.data) ?? 0 })),
+          .map(component => ({ type: component.type, hash: componentHash(component) })),
         removeComponents: item.removedComponents
       }
     }
