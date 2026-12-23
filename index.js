@@ -1,4 +1,3 @@
-const { isDeepStrictEqual } = require('node:util')
 const nbt = require('prismarine-nbt')
 const hashedSlotLoader = require('./lib/hashedSlot')
 
@@ -12,6 +11,18 @@ function chatComponentJson (component) {
   if (component == null || typeof component === 'string') return component
   const value = typeof component.type === 'string' && 'value' in component ? nbt.simplify(component) : component
   return JSON.stringify(value)
+}
+
+// Decoded longs are arrays of their own class, so node's deep equality tells them from plain copies
+function sameData (a, b) {
+  if (Object.is(a, b)) return true
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false
+  const keys = Object.keys(a)
+  return keys.length === Object.keys(b).length && keys.every(key => Object.hasOwn(b, key) && sameData(a[key], b[key]))
+}
+
+function sameEntries (a, b) {
+  return a === b || (a?.length === b?.length && a.every(entry => b.some(other => sameData(entry, other))))
 }
 
 function loader (registryOrVersion) {
@@ -92,9 +103,9 @@ function loader (registryOrVersion) {
           item1.type === item2.type &&
           item1.metadata === item2.metadata &&
           (matchStackSize ? item1.count === item2.count : true) &&
-          (!matchNbt || (isDeepStrictEqual(item1.nbt, item2.nbt) && (!compareComponents ||
-            (isDeepStrictEqual(new Set(item1.components), new Set(item2.components)) &&
-             isDeepStrictEqual(new Set(item1.removedComponents), new Set(item2.removedComponents))))))
+          (!matchNbt || (sameData(item1.nbt, item2.nbt) && (!compareComponents ||
+            (sameEntries(item1.components, item2.components) &&
+             sameEntries(item1.removedComponents, item2.removedComponents)))))
         )
       }
     }
