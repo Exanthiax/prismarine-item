@@ -20,8 +20,8 @@
     "mocha": "^11.0.1",
     "prismarine-item": "file:.",
     "standard": "^17.0.0",
-    "minecraft-data": "https://codeload.github.com/VolmitSoftware/node-minecraft-data/tar.gz/e8c58c85d54b281bf0d93a18a27b38bf659a9d5f",
-    "minecraft-protocol": "https://codeload.github.com/VolmitSoftware/node-minecraft-protocol/tar.gz/28a372c855c6f7d7b246bf0e38af41f3a89ca765"
+    "minecraft-data": "github:Exanthiax/node-minecraft-data#31575c259bf3b0f5bed6e58c16341566b457b5a8",
+    "minecraft-protocol": "github:Exanthiax/node-minecraft-protocol#f8a10f1099b491eebcc5aa4ed34f02b4549881ca"
   },
   "keywords": [
     "minecraft",
