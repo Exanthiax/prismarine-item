@@ -19,7 +19,9 @@
     "expect": "^29.1.2",
     "mocha": "^11.0.1",
     "prismarine-item": "file:.",
-    "standard": "^17.0.0"
+    "standard": "^17.0.0",
+    "minecraft-data": "github:Exanthiax/node-minecraft-data#31575c259bf3b0f5bed6e58c16341566b457b5a8",
+    "minecraft-protocol": "github:Exanthiax/node-minecraft-protocol#f8a10f1099b491eebcc5aa4ed34f02b4549881ca"
   },
   "keywords": [
     "minecraft",
@@ -34,6 +36,10 @@
   "homepage": "https://github.com/PrismarineJS/prismarine-item#readme",
   "dependencies": {
     "prismarine-nbt": "^2.0.0",
-    "prismarine-registry": "^1.4.0"
+    "prismarine-registry": "^1.4.0",
+    "protodef": "^1.19.0"
+  },
+  "overrides": {
+    "minecraft-data": "$minecraft-data"
   }
 }
